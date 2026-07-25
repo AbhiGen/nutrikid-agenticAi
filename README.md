@@ -1,143 +1,131 @@
-# 🥦 NutriKids Agentic AI Platform — Official NitroStack MCP Server
+# NutriKids: Agentic AI for Pediatric Nutrition
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![NitroStack Framework](https://img.shields.io/badge/NitroStack-Official_MCP-7F77DD.svg)](https://nitrostack.ai)
-[![Node.js](https://img.shields.io/badge/Node.js-v20+-green.svg)](https://nodejs.org)
+> A pediatric nutrition intelligence system that uses NitroStack's Model Context Protocol (MCP) to orchestrate Growth, Medical, and Food agents, delivering per…
 
-NutriKids is a production-ready, clinical-grade pediatric intelligence layer powered by **NitroStack MCP Server**, **Express.js**, and **Next.js**. It assists parents and pediatricians by analyzing growth Z-scores against exact WHO reference tables, evaluating clinical symptoms, auto-chaining food intelligence, and generating personalized Indian meal plans.
+![Model Context Protocol](https://img.shields.io/badge/Model%20Context%20Protocol-MCP-blue) ![Built with Nitrostack](https://img.shields.io/badge/Built%20with-Nitrostack-0A66FF) ![Status](https://img.shields.io/badge/status-live-brightgreen)
 
----
+**NutriKids: Agentic AI for Pediatric Nutrition** is an [MCP (Model Context Protocol)](https://nitrostack.ai) server that extends AI assistants — like Claude, Cursor, and any MCP-compatible client — with new, real-world capabilities. It is built and deployed on [Nitrostack](https://nitrostack.ai), the fastest way to build, deploy, and share MCP apps.
 
-## 🌟 Architecture Overview
+## Table of Contents
 
-```
-                          ┌────────────────────────────────┐
-                          │    Next.js Web Frontend        │
-                          │   (http://localhost:3000)      │
-                          └───────────────┬────────────────┘
-                                          │ POST /api/chat
-                                          ▼
-                          ┌────────────────────────────────┐
-                          │     Express.js API Backend     │
-                          │   (http://localhost:5000)      │
-                          └───────────────┬────────────────┘
-                                          │ POST /api/mcp/supervisor/chat
-                                          ▼
-                          ┌────────────────────────────────┐
-                          │   NitroStack MCP Server        │
-                          │   (http://localhost:4000)      │
-                          └───────────────┬────────────────┘
-                                          │
-                 ┌────────────────────────┼────────────────────────┐
-                 ▼                        ▼                        ▼
-        ┌────────────────┐       ┌────────────────┐       ┌────────────────┐
-        │   Growth MCP   │       │  Medical MCP   │       │    Food MCP    │
-        │ (WHO Z-Scores) │       │ (Symptoms/RDA) │       │ (5-Meal Plans) │
-        └────────────────┘       └────────────────┘       └────────────────┘
-```
+- [Overview](#overview)
+- [What is MCP?](#what-is-mcp)
+- [Features](#features)
+- [Live Demo](#live-demo)
+- [Getting Started](#getting-started)
+- [Connect to an MCP Client](#connect-to-an-mcp-client)
+- [Deploy Your Own MCP App](#deploy-your-own-mcp-app)
+- [Explore More MCP Apps](#explore-more-mcp-apps)
+- [FAQ](#faq)
+- [Keywords](#keywords)
+- [License](#license)
 
-### 🧩 MCP Server Modules
+## Overview
 
-1. **Supervisor Agent (`supervisor.module.ts`)**:
-   - **Additive Intent Classifier**: Detects Growth, Medical, and Food intents simultaneously.
-   - **Priority Execution Planner**: Executes modules in strict clinical order: Medical MCP -> Growth MCP -> Food MCP.
-   - **Clinical Reconciliation Layer**: Reconciles active clinical symptoms (appetite loss, fatigue) with static normal WHO growth percentiles.
-   - **Session Context Memory**: Persists age, gender, height, weight, dietary style, food allergies, and dislikes across multi-turn chats.
+A pediatric nutrition intelligence system that uses NitroStack's Model Context Protocol (MCP) to orchestrate Growth, Medical, and Food agents, delivering personalised, evidence-based nutrition guidance through a Supervisor Agent.
 
-2. **Growth MCP (`growth.module.ts`)**:
-   - Computes exact WHO Height-for-Age, Weight-for-Age, and BMI-for-Age Z-scores for boys & girls (ages 2–18).
-   - Generates `growthHealthScore` (0–100) and `growthRiskLevel` (`Low Risk`, `Moderate Risk`, `High Risk`).
+## What is MCP?
 
-3. **Medical MCP (`medical.module.ts`)**:
-   - Evaluates symptoms (`fatigue`, `pallor`, `constipation`, `poor appetite`) against clinical conditions like Pediatric Anemia or Functional Constipation.
-   - Calculates target nutrient gaps and immediate recommendations.
+The **Model Context Protocol (MCP)** is an open standard that lets AI assistants securely connect to external tools, data sources, and services. Instead of being limited to what it was trained on, an AI model can call **MCP servers** to fetch live data, run actions, and integrate with real systems.
 
-4. **Food MCP (`food.module.ts`)**:
-   - Generates personalized Indian 5-meal daily plans (Breakfast, Mid-Morning Snack, Lunch, Evening Snack, Dinner, Bedtime).
-   - Handles **Milk Refusal / Dairy Allergies**: Excludes cow's milk/paneer and substitutes high-calcium non-dairy alternatives (ragi, tofu, sesame, amaranth, fortified almond/soy milk).
-   - Lists explicit **Foods to Avoid & Substitutions**, **Biochemical Rationale**, and **Pediatric Consultation Red Flags**.
+This project is one such MCP server. Learn more about building and shipping MCP apps at [nitrostack.ai](https://nitrostack.ai).
 
----
+## Features
 
-## 🚀 Quick Start & Installation
+- 🔌 **MCP-native** — works with any MCP-compatible client (Claude, Cursor, and more)
+- 🛠️ **Tools, resources & prompts** — exposes structured capabilities to AI agents
+- ⚡ **Deployed on Nitrostack** — reliable, hosted, and instantly shareable
+- 🔐 **Secure by design** — secrets stay in environment variables, never in code
+- 🧩 **Composable** — combine with other MCP apps to build powerful AI workflows
+
+## Live Demo
+
+🚀 **Live MCP endpoint:** https://nutrikid-6a65078a-hooli-amrita-university-coimbatore.app.nitrocloud.ai
+
+Point your MCP client at the endpoint above to try it instantly. Prefer a hosted setup? Deploy your own in minutes on [Nitrostack](https://nitrostack.ai).
+
+## Getting Started
 
 ### Prerequisites
-- **Node.js**: `v20.12.1` or higher
-- **npm**: `v10.0.0` or higher
 
-### 1. Environment Setup
-Copy `.env.example` to `.env` in `nutrikids-mcp`:
+- Node.js 18+ (or your project runtime)
+- An MCP-compatible client (Claude Desktop, Cursor, etc.)
+
+### Installation
+
+```bash
+git clone https://github.com/your-username/your-mcp-project.git
+cd nutrikids-agentic-ai-for-pediatric-nutrition
+npm install
+```
+
+### Configuration
+
+Copy the example environment file and add your own values:
+
 ```bash
 cp .env.example .env
 ```
 
-Ensure `.env` contains:
-```env
-PORT=4000
-HOST=localhost
-NITRO_LOG_LEVEL=info
-NITROSTACK_APP_MODE=openai
-MCP_TRANSPORT_TYPE=dual
-ENABLE_CORS=true
-BACKEND_URL=http://localhost:5000
-```
+### Run
 
-### 2. Service Startup
-
-#### Terminal 1: NitroStack MCP Server (Port 4000)
 ```bash
-cd nutrikids-mcp
-npm install
-npm run build
 npm run start
 ```
 
-#### Terminal 2: Express Backend (Port 5000)
-```bash
-cd backend
-npm install
-npm run dev
-```
+## Connect to an MCP Client
 
-#### Terminal 3: Next.js Frontend (Port 3000)
-```bash
-cd frontend
-npm install
-npm run dev
-```
-
----
-
-## 🧪 Verification & API Examples
-
-### Chat Request (`POST http://localhost:5000/api/chat`)
+Add this server to your MCP client configuration. A typical entry looks like:
 
 ```json
 {
-  "message": "My child is 6 years old, 115 cm tall, weighs 20 kg, has poor appetite and often feels tired. Is growth normal and suggest a meal plan."
+  "mcpServers": {
+    "nutrikids-agentic-ai-for-pediatric-nutrition": {
+      "url": "https://nutrikid-6a65078a-hooli-amrita-university-coimbatore.app.nitrocloud.ai"
+    }
+  }
 }
 ```
 
-### Sample Response Output
+Restart your client and the tools from this MCP server will be available to your AI assistant.
 
-```json
-{
-  "success": true,
-  "intent": "mixed",
-  "selectedMcps": ["Medical MCP", "Growth MCP", "Food MCP"],
-  "executionOrder": "Medical MCP -> Growth MCP -> Food MCP",
-  "answer": "## 📌 Executive Summary\nAge: **6 years** | Height: **115 cm** | Weight: **20 kg** | Diet: **vegetarian**\n**Clinical Intent**: `[MEDICAL, GROWTH, FOOD]` | **Confidence**: **95% (High)**\n\n## 📈 Growth Assessment\n- **Growth Health Score**: **100/100** (**Low Risk**)\n- **Stature Status**: **Normal Stature** (Height-for-Age Z-score: **-0.21**)\n- **BMI Classification**: **Healthy Weight** (BMI-for-Age Z-score: **-0.14**)\n\n## 🩺 Medical & Symptom Findings\n- **Clinical Severity**: `MODERATE`...\n\n## 🥗 Today's Personalised Meal Plan\n- 🌅 **Breakfast**: **Stuffed Besan & Paneer Chilla + Mint Chutney** (1 chilla / 80g)\n- 🍎 **Mid-Morning Snack**: **Carrot Halwa cooked in Milk & Ghee (Sugar-Free)** (3 tbsp / 50g)\n- 🍱 **Lunch**: **Palak Dal Khichdi + Fresh Curd + Lemon Squeeze** (1.5 cups / 200g)\n- 🌆 **Evening Snack**: **Sprouted Moong Salad with Lemon & Cucumber** (1/2 cup / 60g)\n- 🍲 **Dinner**: **Masoor Dal + 1 Soft Whole Wheat Roti + Lauki Sabzi** (1 cup / 180g)\n- 🌙 **Bedtime Option**: **Warm Turmeric Milk with Pinch of Black Pepper** (1 cup / 150ml)\n\n## 📚 Clinical Evidence & Guidelines\n- **ICMR-NIN 2024 Dietary Guidelines for Indians**\n- **WHO Child Growth Standards (2006)**"
-}
-```
+## Deploy Your Own MCP App
+
+Want to build and ship an MCP server like this one? **[Nitrostack](https://nitrostack.ai)** lets you create, deploy, and host MCP apps in minutes — no infrastructure to manage.
+
+👉 **Start building:** [https://nitrostack.ai](https://nitrostack.ai)
+
+## Explore More MCP Apps
+
+- 🌙 Discover and share MCP projects with the community on [r/mcptothemoon](https://www.reddit.com/r/mcptothemoon/)
+- 🧰 Browse a growing catalog of MCP apps on [Nitrostack](https://nitrostack.ai/apps)
+
+## FAQ
+
+### What is an MCP server?
+
+An MCP server implements the Model Context Protocol to expose tools, resources, and prompts that AI assistants can call. It lets an AI model take real actions and access live data.
+
+### What does NutriKids: Agentic AI for Pediatric Nutrition do?
+
+A pediatric nutrition intelligence system that uses NitroStack's Model Context Protocol (MCP) to orchestrate Growth, Medical, and Food agents, delivering per…
+
+### Which AI clients does this work with?
+
+Any MCP-compatible client, including Claude Desktop and Cursor. New clients are adding MCP support regularly.
+
+### How do I deploy my own MCP app?
+
+Use [Nitrostack](https://nitrostack.ai) to build, deploy, and host MCP apps without managing infrastructure.
+
+## Keywords
+
+`NutriKids: Agentic AI for Pediatric Nutrition` · `MCP` · `Model Context Protocol` · `MCP server` · `MCP app` · `AI tools` · `AI agents` · `LLM tools` · `Claude MCP` · `Nitrostack` · `deploy MCP server` · `build MCP app`
+
+## License
+
+MIT © 2026
 
 ---
 
-## 🔒 Security & Environment Variables
-
-All API keys and environment-specific credentials are strictly loaded via `.env` variables and excluded from source control (`.gitignore`).
-
----
-
-## 📜 License
-
-This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
+Built with ❤️ using the Model Context Protocol on [Nitrostack](https://nitrostack.ai). Share your MCP app on [r/mcptothemoon](https://www.reddit.com/r/mcptothemoon/).
